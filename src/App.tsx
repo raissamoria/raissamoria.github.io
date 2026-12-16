@@ -13,6 +13,7 @@ import { NiponSpaProject } from "./components/NiponSpaProject";
 import { SueAppProject } from "./components/SueAppProject";
 import { MakingSupportVisibleProject } from "./components/MakingSupportVisibleProject";
 import { KiberSurfProject } from "./components/KiberSurfProject";
+import { TwoPointsProject } from "./components/TwoPointsProject";
 import Marquee from "./components/Marquee";
 import CustomCursor from "./components/CustomCursor";
 import { OpticalGlassButton, OpticalGlassPill } from "./components/OpticalGlass";
@@ -53,6 +54,11 @@ export default function App() {
         hash === '#projects/kiber'
       ) {
         setCurrentProject('kiber-surf-school');
+      } else if (
+        hash === '#projects/two-points' ||
+        hash === '#two-points'
+      ) {
+        setCurrentProject('two-points');
       } else if (!hash.startsWith('#projects/')) {
         setCurrentProject(null);
       }
@@ -161,8 +167,24 @@ export default function App() {
           language={language}
           onToggleLanguage={setLanguage}
           onBack={handleBackToPortfolio}
-          onNextProject={() => handleOpenProject('nipon-spa')}
+          onNextProject={() => handleOpenProject('two-points')}
           onPrevProject={() => handleOpenProject('plataforma-helpdesk')}
+        />
+      </div>
+    );
+  }
+
+  if (currentProject === 'two-points') {
+    return (
+      <div className="min-h-screen bg-[#FBFBFC] text-[#111118] selection:bg-neutral-900 selection:text-white font-sans antialiased">
+        <CustomCursor />
+        <ThemeSwitcher language={language} />
+        <TwoPointsProject
+          language={language}
+          onToggleLanguage={setLanguage}
+          onBack={handleBackToPortfolio}
+          onNextProject={() => handleOpenProject('nipon-spa')}
+          onPrevProject={() => handleOpenProject('kiber-surf-school')}
         />
       </div>
     );

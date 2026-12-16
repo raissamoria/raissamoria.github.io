@@ -16,6 +16,9 @@ import helpdeskCoverImg from '../assets/images/help.png';
 // Cover video for Kiber Surf School
 // @ts-ignore
 import kiberCoverVideo from '../../kiber/mobile_comprimido.mp4';
+// Cover video for Two Points
+// @ts-ignore
+import twoPointsCoverVideo from '../../TWO POINTS Creative Typography/TWOPOINTS-video.mp4';
 
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
@@ -92,36 +95,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     tags: ["UX/UI Design", "Redesign de Website", "Design Responsivo", "Desenvolvimento"]
   },
   {
-    id: 4,
-    number: "04",
-    title: "Creative Code",
-    subtitle: "Kinetic Typography & Shaders",
-    description: "An exploration of motion and typography using custom canvas scripts and shaders to create organic, interactive text behaviors.",
-    descriptionPt: "Exploração de movimento e tipografia experimental usando scripts de canvas e shaders para criar comportamentos de texto orgânicos e interativos.",
-    category: "Creative Dev",
-    roles: ["CREATIVE CODE", "GLSL SHADERS", "INTERACTION"],
-    year: "2024",
-    link: "https://raissamoria.github.io/project4.html",
-    metrics: "WebGL • Shaders • Canvas API",
-    tags: ["WebGL", "Typography", "Interactive", "GLSL"]
-  },
-  {
-    id: 5,
-    number: "05",
-    title: "Amarelo C4ralho",
-    subtitle: "Expressive Motion Design",
-    description: "A fast-paced audio-visual motion design study examining high-impact typography pairings and rhythmic video editing.",
-    descriptionPt: "Estudo dinâmico de motion design audiovisual examinando combinações tipográficas de alto impacto e edição rítmica de vídeo.",
-    category: "Motion Design",
-    roles: ["MOTION DESIGN", "AUDIO-VISUAL", "KINETIC TYPE"],
-    year: "2023",
-    link: "https://raissamoria.github.io/project3.html",
-    metrics: "After Effects • Sound Sync • 60 FPS",
-    tags: ["Motion Graphics", "Audio-Visual", "Kinetic", "Typography"]
-  },
-  {
     id: 6,
-    number: "06",
+    number: "05",
     title: "Two Points",
     subtitle: "Parametric Typography System",
     description: "A modular typographic design system built around architectural grid geometry and responsive vector anchors.",
@@ -129,7 +104,12 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     category: "Visual Identity",
     roles: ["GRID SYSTEMS", "TYPE DESIGN", "BRANDING"],
     year: "2022",
-    link: "https://raissamoria.github.io/project1.html",
+    link: "#projects/two-points",
+    liveUrl: "https://www.behance.net/gallery/191084927/TWO-POINTS-Creative-Typography",
+    slug: "two-points",
+    hasCaseStudy: true,
+    video: twoPointsCoverVideo,
+    videoPlaybackRate: 2.0,
     metrics: "Modular Grids • Vector Geometry • Branding",
     tags: ["Branding", "Grid Geometry", "Print & Digital", "Type Design"]
   }
@@ -321,15 +301,6 @@ export const GalleryTunnel: React.FC<GalleryTunnelProps> = ({
       rotationY: isMobile ? 0 : 16,
       rotationZ: isMobile ? 0 : -1,
       accent: 'amber',
-    },
-    {
-      project: PORTFOLIO_PROJECTS[5],
-      z: -2540,
-      x: sideOffset,
-      y: 10,
-      rotationY: isMobile ? 0 : -16,
-      rotationZ: isMobile ? 0 : 1,
-      accent: 'neutral',
     }
   ];
 

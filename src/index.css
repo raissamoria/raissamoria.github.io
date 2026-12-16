@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'TwoPoints';
+  src: url('../TWO POINTS Creative Typography/TWOPOINTS-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bebas Neue", Impact, sans-serif;
@@ -660,5 +668,125 @@ html[data-theme] .kiber-tab-active,
 .kiber-tab-active {
   background-color: #0f1115 !important;
   color: #ffffff !important;
+}
+
+/* Kiber Surf School — Design System & UI Components (strict light editorial contrast) */
+html[data-theme] .kiber-ds-canvas,
+.kiber-ds-canvas {
+  background-color: #f7f8fb !important;
+  color: #18181b !important;
+  border-color: #e5e7eb !important;
+}
+
+html[data-theme] .kiber-ds-card,
+.kiber-ds-card {
+  background-color: #ffffff !important;
+  color: #18181b !important;
+  border-color: #e5e7eb !important;
+}
+
+html[data-theme] .kiber-ds-subcard,
+.kiber-ds-subcard {
+  background-color: #f9fafb !important;
+  color: #18181b !important;
+  border-color: #e5e7eb !important;
+}
+
+html[data-theme] .kiber-ds-ink,
+.kiber-ds-ink {
+  color: #18181b !important;
+}
+
+html[data-theme] .kiber-ds-muted,
+.kiber-ds-muted {
+  color: #52525b !important;
+}
+
+html[data-theme] .kiber-ds-subtle,
+.kiber-ds-subtle {
+  color: #71717a !important;
+}
+
+html[data-theme] .kiber-ds-divider,
+.kiber-ds-divider {
+  border-color: #e5e7eb !important;
+}
+
+html[data-theme] .kiber-ds-accent,
+.kiber-ds-accent {
+  color: #f07c15 !important;
+}
+
+html[data-theme] .kiber-ds-white-ink,
+.kiber-ds-white-ink {
+  color: #ffffff !important;
+}
+
+html[data-theme] .kiber-ds-overlay-default,
+.kiber-ds-overlay-default {
+  background-color: rgba(15, 17, 21, 0.45) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme] .kiber-ds-overlay-default:hover,
+html[data-theme] .kiber-ds-overlay-hover,
+.kiber-ds-overlay-hover {
+  background-color: rgba(15, 17, 21, 0.65) !important;
+  border: 1.5px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+html[data-theme] .kiber-ds-overlay-default:active,
+html[data-theme] .kiber-ds-overlay-pressed,
+.kiber-ds-overlay-pressed {
+  background-color: rgba(15, 17, 21, 0.82) !important;
+  border: 1.5px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* TWO POINTS — Creative Typography & Type Playground */
+.font-twopoints {
+  font-family: 'TwoPoints', sans-serif;
+}
+
+html[data-theme] .twopoints-specimen-dark,
+.twopoints-specimen-dark {
+  background-color: #070709 !important;
+  color: #ffffff !important;
+  border-color: #27272a !important;
+}
+
+html[data-theme] .twopoints-specimen-dark .twopoints-ink-white,
+html[data-theme] .twopoints-specimen-dark h2.twopoints-ink-white,
+.twopoints-specimen-dark .twopoints-ink-white {
+  color: #ffffff !important;
+}
+
+html[data-theme] .twopoints-specimen-dark .twopoints-ink-muted,
+.twopoints-specimen-dark .twopoints-ink-muted {
+  color: #a1a1aa !important;
+}
+
+html[data-theme] .twopoints-btn-light,
+.twopoints-btn-light {
+  background-color: #ffffff !important;
+  color: #050505 !important;
+}
+
+html[data-theme] .twopoints-btn-light:hover,
+.twopoints-btn-light:hover {
+  background-color: #e4e4e7 !important;
+}
+
+html[data-theme] .twopoints-cta-primary,
+.twopoints-cta-primary {
+  background-color: #111118 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme] .twopoints-cta-primary:hover,
+.twopoints-cta-primary:hover {
+  background-color: #27272a !important;
 }
 
