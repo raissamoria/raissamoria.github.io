@@ -600,6 +600,182 @@ export const NiponSpaProject: React.FC<NiponSpaProjectProps> = ({
             </div>
           </div>
 
+          {/* Typography — Design System Hierarchy (White background, crisp black ink, Roupa & Inter) */}
+          <div className="nipon-type-sheet w-full rounded-2xl sm:rounded-3xl border p-8 sm:p-12 lg:p-14 flex flex-col gap-10 shadow-xs">
+            {/* Header Row */}
+            <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b">
+              <div className="flex flex-col gap-2">
+                <span className="nipon-type-muted font-nipon-sans text-xs uppercase tracking-[0.22em] font-medium">
+                  Design System · Nipon Spa
+                </span>
+                <h3 className="nipon-type-ink font-nipon-display text-3xl sm:text-4xl font-normal tracking-tight">
+                  Typography
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-6 text-xs font-nipon-sans">
+                <div className="flex items-center gap-2">
+                  <span className="nipon-type-ink font-semibold">Roupa</span>
+                  <span className="nipon-type-muted">H1 – H4 &amp; Labels</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="nipon-type-ink font-semibold">Inter</span>
+                  <span className="nipon-type-muted">Body, Small Text, Buttons &amp; Navigation</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Visual Hierarchy Rows — Left: Applied style & name, Right: Classification tag */}
+            <div className="flex flex-col">
+              {/* H1 — Roupa */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-8 border-b">
+                <div className="flex flex-col gap-2 max-w-4xl">
+                  <span className="nipon-type-ink font-nipon-display text-4xl sm:text-6xl lg:text-[64px] font-normal leading-[1.02] tracking-[-0.02em]">
+                    {isPt ? 'Serenidade em cada detalhe' : 'Serenity in every detail'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Heading 1 · Roupa
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  H1
+                </span>
+              </div>
+
+              {/* H2 — Roupa */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-7 border-b">
+                <div className="flex flex-col gap-2 max-w-3xl">
+                  <span className="nipon-type-ink font-nipon-display text-3xl sm:text-5xl font-normal leading-[1.08] tracking-[-0.015em]">
+                    {isPt ? 'Terapias Japonesas em Lisboa' : 'Japanese Therapies in Lisbon'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Heading 2 · Roupa
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  H2
+                </span>
+              </div>
+
+              {/* H3 — Roupa */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-6 border-b">
+                <div className="flex flex-col gap-1.5 max-w-3xl">
+                  <span className="nipon-type-ink font-nipon-display text-2xl sm:text-[32px] font-normal leading-[1.18] tracking-[-0.01em]">
+                    {isPt ? 'Ritual Zen Shiatsu Tradicional' : 'Traditional Zen Shiatsu Ritual'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Heading 3 · Roupa
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  H3
+                </span>
+              </div>
+
+              {/* H4 — Roupa */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-6 border-b">
+                <div className="flex flex-col gap-1.5 max-w-2xl">
+                  <span className="nipon-type-ink font-nipon-display text-xl sm:text-2xl font-normal leading-[1.25]">
+                    {isPt ? 'Atenção personalizada antes de cada sessão' : 'Tailored attention before every session'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Heading 4 · Roupa
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  H4
+                </span>
+              </div>
+
+              {/* Labels — Roupa */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-6 border-b">
+                <div className="flex flex-col gap-1.5">
+                  <span className="nipon-type-ink font-nipon-display text-xs sm:text-sm font-normal uppercase tracking-[0.22em]">
+                    {isPt ? 'NIPON SPA · TELHEIRAS, LISBOA · 60 MIN' : 'NIPON SPA · LISBON · 60 MIN SESSION'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Labels · Roupa
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  Labels
+                </span>
+              </div>
+
+              {/* Body Text — Inter */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 py-7 border-b">
+                <div className="flex flex-col gap-2 max-w-2xl">
+                  <span className="nipon-type-ink font-nipon-sans text-base sm:text-lg font-normal leading-[1.65]">
+                    {isPt
+                      ? 'Há mais de 20 anos em Lisboa, cuidamos de cada pessoa com protocolos terapêuticos japoneses que devolvem calma, equilíbrio e bem-estar ao corpo.'
+                      : 'For over 20 years in Lisbon, we care for every guest through authentic Japanese therapeutic rituals designed to restore calm and physical balance.'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Body Text · Inter
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  Body
+                </span>
+              </div>
+
+              {/* Navigation — Inter */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-6 border-b">
+                <div className="flex flex-col gap-2">
+                  <div className="nipon-type-ink font-nipon-sans text-xs font-medium uppercase tracking-[0.18em] flex flex-wrap items-center gap-6">
+                    <span>{isPt ? 'Sobre Nós' : 'About Us'}</span>
+                    <span>{isPt ? 'Tratamentos' : 'Treatments'}</span>
+                    <span>{isPt ? 'Avaliações' : 'Reviews'}</span>
+                    <span>Blog</span>
+                  </div>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Navigation · Inter
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  Navigation
+                </span>
+              </div>
+
+              {/* Buttons — Inter */}
+              <div className="nipon-type-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-6 border-b">
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="nipon-type-btn-primary font-nipon-sans text-xs font-medium uppercase tracking-[0.12em] px-5 py-2.5 rounded-full inline-flex items-center">
+                      {isPt ? 'Reservar Tratamento' : 'Book Treatment'}
+                    </span>
+                    <span className="nipon-type-ink font-nipon-sans text-xs font-medium uppercase tracking-[0.12em] px-5 py-2.5 rounded-full border border-[#111111]/25 inline-flex items-center">
+                      {isPt ? 'Conhecer o Método' : 'Explore Method'}
+                    </span>
+                  </div>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Buttons · Inter
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  Buttons
+                </span>
+              </div>
+
+              {/* Small Text — Inter */}
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pt-7 pb-1">
+                <div className="flex flex-col gap-1.5 max-w-xl">
+                  <span className="nipon-type-ink font-nipon-sans text-xs font-normal leading-relaxed">
+                    {isPt
+                      ? 'Disponibilidade sujeita a confirmação prévia · Cancelamento gratuito até 24h antes da marcação.'
+                      : 'Subject to prior confirmation · Complimentary rescheduling up to 24 hours before your appointment.'}
+                  </span>
+                  <span className="nipon-type-muted font-nipon-sans text-xs">
+                    Small Text · Inter
+                  </span>
+                </div>
+                <span className="nipon-type-muted font-nipon-sans text-xs sm:text-sm font-medium uppercase tracking-[0.14em] shrink-0">
+                  Small Text
+                </span>
+              </div>
+            </div>
+          </div>
+
           {/* Typography, Component Grammar & Visual Principles */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white rounded-2xl p-7 border border-neutral-200/90 flex flex-col gap-3">

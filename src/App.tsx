@@ -12,6 +12,7 @@ import { ProjectsSection } from "./components/ProjectsSection";
 import { NiponSpaProject } from "./components/NiponSpaProject";
 import { SueAppProject } from "./components/SueAppProject";
 import { MakingSupportVisibleProject } from "./components/MakingSupportVisibleProject";
+import { KiberSurfProject } from "./components/KiberSurfProject";
 import Marquee from "./components/Marquee";
 import CustomCursor from "./components/CustomCursor";
 import { OpticalGlassButton, OpticalGlassPill } from "./components/OpticalGlass";
@@ -44,6 +45,14 @@ export default function App() {
         hash === '#projects/support-visible'
       ) {
         setCurrentProject('plataforma-helpdesk');
+      } else if (
+        hash === '#projects/kiber-surf-school' ||
+        hash === '#kiber-surf-school' ||
+        hash === '#projects/kiber-surf' ||
+        hash === '#kiber-surf' ||
+        hash === '#projects/kiber'
+      ) {
+        setCurrentProject('kiber-surf-school');
       } else if (!hash.startsWith('#projects/')) {
         setCurrentProject(null);
       }
@@ -138,6 +147,22 @@ export default function App() {
           onBack={handleBackToPortfolio} 
           onNextProject={() => handleOpenProject('nipon-spa')}
           onPrevProject={() => handleOpenProject('sue-app')}
+        />
+      </div>
+    );
+  }
+
+  if (currentProject === 'kiber-surf-school') {
+    return (
+      <div className="min-h-screen bg-[#FBFBFC] text-[#111118] selection:bg-neutral-900 selection:text-white font-sans antialiased">
+        <CustomCursor />
+        <ThemeSwitcher language={language} />
+        <KiberSurfProject
+          language={language}
+          onToggleLanguage={setLanguage}
+          onBack={handleBackToPortfolio}
+          onNextProject={() => handleOpenProject('nipon-spa')}
+          onPrevProject={() => handleOpenProject('plataforma-helpdesk')}
         />
       </div>
     );

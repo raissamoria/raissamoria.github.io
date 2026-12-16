@@ -600,3 +600,65 @@ html[data-theme] .fixed.z-50.bg-black\/95 {
   background-color: rgba(0, 0, 0, 0.94) !important;
 }
 
+/* Nipon Spa Design System Typography Specimen (strict white canvas & black ink) */
+html[data-theme] .nipon-type-sheet,
+.nipon-type-sheet {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border-color: #e5e5e5 !important;
+}
+
+html[data-theme] .nipon-type-sheet .nipon-type-ink,
+.nipon-type-sheet .nipon-type-ink {
+  color: #111111 !important;
+}
+
+html[data-theme] .nipon-type-sheet .nipon-type-muted,
+.nipon-type-sheet .nipon-type-muted {
+  color: #6b6b6b !important;
+}
+
+html[data-theme] .nipon-type-sheet .nipon-type-divider,
+.nipon-type-sheet .nipon-type-divider {
+  border-color: #ebebeb !important;
+}
+
+html[data-theme] .nipon-type-sheet .nipon-type-btn-primary,
+.nipon-type-sheet .nipon-type-btn-primary {
+  background-color: #a42f2d !important;
+  color: #ffffff !important;
+}
+
+.font-nipon-display {
+  font-family: 'Roupa', 'Ropa Sans', sans-serif;
+}
+
+.font-nipon-sans {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-kiber-display {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.font-kiber-body {
+  font-family: 'Manrope', sans-serif;
+}
+
+html[data-theme] .kiber-btn-orange,
+.kiber-btn-orange {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme] .kiber-btn-orange:hover,
+.kiber-btn-orange:hover {
+  background-color: #ea580c !important;
+}
+
+html[data-theme] .kiber-tab-active,
+.kiber-tab-active {
+  background-color: #0f1115 !important;
+  color: #ffffff !important;
+}
+

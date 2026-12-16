@@ -13,6 +13,9 @@ import sueCoverVideo from '../../project sue/SUE PROMO.mp4';
 // Cover image for Plataforma de Helpdesk
 // @ts-ignore
 import helpdeskCoverImg from '../assets/images/help.png';
+// Cover video for Kiber Surf School
+// @ts-ignore
+import kiberCoverVideo from '../../kiber/mobile_comprimido.mp4';
 
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
@@ -30,6 +33,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     slug: "nipon-spa",
     hasCaseStudy: true,
     video: niponCoverVideo,
+    videoPlaybackRate: 1.85,
     metrics: "Figma • UX Architecture • React / Web",
     tags: ["UX/UI Design", "Web Design", "Development", "Japanese Wellness"]
   },
@@ -68,6 +72,24 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     image: helpdeskCoverImg,
     metrics: "Design Thinking • Lovable • Role-Based UX",
     tags: ["UX/UI Design", "Product Design", "Design Thinking", "Internal Tools", "Lovable"]
+  },
+  {
+    id: 7,
+    number: "04",
+    title: "Kiber Surf School",
+    subtitle: "Redesenhar a Experiência Digital de Surf",
+    description: "Transforming a surf school's digital presence in Matosinhos into a cohesive, responsive and conversion-oriented bilingual experience.",
+    descriptionPt: "Redesign completo da presença digital da escola de surf Kiber Surf School em Matosinhos, criando uma experiência bilingue, responsiva e orientada para descoberta e marcação.",
+    category: "UX/UI & Web",
+    roles: ["UX/UI DESIGN", "DESENVOLVIMENTO WEB", "ARQUITETURA DE INFORMAÇÃO"],
+    year: "2026",
+    link: "https://www.kibersurf.com",
+    liveUrl: "https://www.kibersurf.com",
+    slug: "kiber-surf-school",
+    hasCaseStudy: true,
+    video: kiberCoverVideo,
+    metrics: "Figma • Web Responsivo • Bilingue PT/EN",
+    tags: ["UX/UI Design", "Redesign de Website", "Design Responsivo", "Desenvolvimento"]
   },
   {
     id: 4,
