@@ -201,11 +201,6 @@ export const EditorialProjectLayout: React.FC<EditorialProjectLayoutProps> = ({
       <section className={`${heroImage && heroPlacement === 'top' ? 'pt-8' : 'pt-14 sm:pt-20'} pb-16 sm:pb-24 px-6 sm:px-12 md:px-16 border-b border-neutral-200/80`}>
         <div className="max-w-[1400px] mx-auto flex flex-col gap-8">
           <div className="flex flex-col gap-6">
-            {categories && categories.length > 0 && (
-              <div className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500">
-                {categories.join(' · ')}
-              </div>
-            )}
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black tracking-[-0.035em] text-[#0F1115] leading-[0.94] uppercase">
               {title}
             </h1>

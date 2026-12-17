@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
@@ -11,7 +11,6 @@ import {
   Monitor,
   Tablet,
   Smartphone,
-  Image as ImageIcon,
   Globe,
   Code2,
   Search,
@@ -23,11 +22,23 @@ import {
   MapPin,
   Play,
   Pause,
+  Maximize2,
+  X,
 } from 'lucide-react';
 import { Language } from '../types';
 import { EditorialProjectLayout } from './editorial/EditorialProjectLayout';
 import { KiberDesignSystemSection } from './kiber/KiberDesignSystemSection';
 import kiberHeroVideo from '../../kiber/mobile_comprimido.mp4';
+import kiberMobileVideo from '../../kiber/video-17-dezembro-comprimido.mp4';
+import kiberOldCapture1 from '../../kiber/imagem1.png';
+import kiberOldCapture2 from '../../kiber/imagem2.png';
+import kiberDesktopCapture from '../../kiber/captura_desktop.png';
+import kiberTabletCapture from '../../kiber/captura_tablet.png';
+import kiberMobileCapture from '../../kiber/Captura_mobile.png';
+import kiberGruposAdultosPhoto from '../../kiber/gruposeadultos.jpg';
+import kiberEramusMuitoPhoto from '../../kiber/eramusmuito.jpg';
+import kiberStoreboardPhoto from '../../kiber/storebord.png';
+import kiberDesktopAnterior from '../../kiber/desktop_anterior.png';
 
 interface KiberSurfProjectProps {
   language: Language;
@@ -50,9 +61,27 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
   const isPt = language === 'pt';
   const prefersReducedMotion = useReducedMotion();
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement | null>(null);
   const [isHeroVideoPlaying, setIsHeroVideoPlaying] = useState<boolean>(() => !prefersReducedMotion);
+  const [isMobileVideoPlaying, setIsMobileVideoPlaying] = useState<boolean>(() => !prefersReducedMotion);
   const [activePhase, setActivePhase] = useState<PhaseId>('discovery');
   const [selectedServiceCategory, setSelectedServiceCategory] = useState<ServiceCategory>('all');
+  const [expandedCapture, setExpandedCapture] = useState<{
+    src: string;
+    label: string;
+    title: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!expandedCapture) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setExpandedCapture(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [expandedCapture]);
 
   const toggleHeroVideoPlay = () => {
     const vid = heroVideoRef.current;
@@ -63,6 +92,18 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
     } else {
       vid.pause();
       setIsHeroVideoPlaying(false);
+    }
+  };
+
+  const toggleMobileVideoPlay = () => {
+    const vid = mobileVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setIsMobileVideoPlaying(true);
+    } else {
+      vid.pause();
+      setIsMobileVideoPlaying(false);
     }
   };
 
@@ -461,20 +502,49 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
             </div>
           </div>
 
-          {/* Mobile Mockup Slot */}
+          {/* Mobile Mockup Slot — Real Vertical Video Showcase */}
           <div className="lg:col-span-3 flex flex-col gap-3">
-            <div className="w-full max-w-[280px] mx-auto lg:max-w-none aspect-[9/16] rounded-3xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-6 text-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200 flex items-center justify-center text-neutral-500">
-                <Smartphone className="w-4 h-4" />
-              </div>
-              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-neutral-500">
-                {isPt ? 'Versão Mobile' : 'Mobile Version'}
-              </span>
-              <p className="text-xs text-neutral-600 font-light leading-relaxed">
-                {isPt
-                  ? 'Espaço reservado para a captura responsiva mobile.'
-                  : 'Placeholder for the responsive mobile homepage capture.'}
-              </p>
+            <div className="relative w-full max-w-[280px] mx-auto lg:max-w-none rounded-3xl overflow-hidden border border-neutral-200/80 bg-transparent group">
+              <video
+                ref={mobileVideoRef}
+                src={kiberMobileVideo}
+                autoPlay={!prefersReducedMotion}
+                loop
+                muted
+                playsInline
+                preload="auto"
+                onPlay={() => setIsMobileVideoPlaying(true)}
+                onPause={() => setIsMobileVideoPlaying(false)}
+                onClick={toggleMobileVideoPlay}
+                aria-label="Kiber Surf School Mobile — video-17-dezembro-comprimido.mp4"
+                className="w-full h-auto block cursor-pointer"
+              />
+              <button
+                type="button"
+                onClick={toggleMobileVideoPlay}
+                aria-label={
+                  isMobileVideoPlaying
+                    ? isPt
+                      ? 'Pausar vídeo mobile'
+                      : 'Pause mobile video'
+                    : isPt
+                      ? 'Reproduzir vídeo mobile'
+                      : 'Play mobile video'
+                }
+                className="absolute bottom-3.5 right-3.5 bg-black/80 hover:bg-black text-white text-[11px] font-mono px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                {isMobileVideoPlaying ? (
+                  <>
+                    <Pause className="w-3 h-3" />
+                    <span>{isPt ? 'Pausar' : 'Pause'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3 h-3" />
+                    <span>{isPt ? 'Reproduzir' : 'Play'}</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
@@ -561,36 +631,128 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
           </div>
         </div>
 
-        {/* Previous Website Captures Placeholder Area */}
+        {/* Previous Website Captures */}
         <div className="flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-neutral-500">
               {isPt ? 'Capturas do Website Anterior' : 'Previous Website Captures'}
             </h3>
             <span className="text-xs font-mono text-neutral-400">
-              {isPt ? 'Imagens a adicionar posteriormente' : 'Screenshots to be added'}
+              {isPt ? 'Versão anterior · kibersurf.com' : 'Original version · kibersurf.com'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[1, 2].map((slot) => (
+            {[
+              {
+                id: '01',
+                src: kiberOldCapture1,
+                label: isPt ? 'Website Anterior · Captura 01' : 'Previous Website · Capture 01',
+                title: isPt ? 'Página Inicial Anterior' : 'Previous Homepage',
+                alt: isPt
+                  ? 'Captura completa da página inicial anterior da Kiber Surf School'
+                  : 'Full-page screenshot of the previous Kiber Surf School homepage',
+              },
+              {
+                id: '02',
+                src: kiberOldCapture2,
+                label: isPt ? 'Website Anterior · Captura 02' : 'Previous Website · Capture 02',
+                title: isPt ? 'Página Escola de Surf Anterior' : 'Previous Surf School Page',
+                alt: isPt
+                  ? 'Captura completa da página anterior de aulas de surf da Kiber Surf School'
+                  : 'Full-page screenshot of the previous Kiber Surf School lessons page',
+              },
+            ].map((capture) => (
               <div
-                key={slot}
-                className="aspect-[16/10] rounded-2xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-8 text-center gap-3"
+                key={capture.id}
+                className="rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_8px_28px_rgba(15,17,21,0.04)] flex flex-col"
               >
-                <ImageIcon className="w-6 h-6 text-neutral-400" />
-                <span className="text-xs font-mono uppercase tracking-[0.18em] text-neutral-500">
-                  {isPt ? `Website Anterior · Captura 0${slot}` : `Previous Website · Capture 0${slot}`}
-                </span>
-                <p className="text-xs text-neutral-500 font-light max-w-xs">
-                  {isPt
-                    ? 'Área reservada para captura de ecrã da versão anterior da Kiber Surf School.'
-                    : 'Reserved frame for screenshot of the original Kiber Surf School interface.'}
-                </p>
+                <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200/80 bg-[#F4F4F6]">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500">
+                      {capture.label}
+                    </span>
+                    <span className="text-xs font-medium text-[#0F1115]">
+                      {capture.title}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedCapture({
+                        src: capture.src,
+                        label: capture.label,
+                        title: capture.title,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300/80 bg-white px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.12em] text-[#0F1115] hover:border-neutral-400 transition-colors cursor-pointer"
+                    aria-label={`${isPt ? 'Expandir' : 'Expand'} ${capture.label}`}
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>{isPt ? 'Expandir' : 'Expand'}</span>
+                  </button>
+                </div>
+
+                <div className="relative h-[440px] sm:h-[520px] overflow-y-auto bg-white">
+                  <img
+                    src={capture.src}
+                    alt={capture.alt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto block select-none"
+                  />
+                </div>
               </div>
             ))}
           </div>
         </div>
+
+        {expandedCapture && (
+          <div
+            className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8"
+            onClick={() => setExpandedCapture(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={expandedCapture.label}
+          >
+            <div
+              className="w-full max-w-5xl max-h-[90vh] rounded-2xl border border-white/15 bg-[#121418] overflow-hidden flex flex-col shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div
+                className="flex items-center justify-between px-5 py-3.5 border-b border-white/10"
+                style={{ backgroundColor: '#121418', color: '#FFFFFF' }}
+              >
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-neutral-400">
+                    {expandedCapture.label}
+                  </span>
+                  <span className="text-sm font-semibold text-white">
+                    {expandedCapture.title}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setExpandedCapture(null)}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-mono uppercase tracking-[0.12em] cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: '#FFFFFF', color: '#0F1115' }}
+                  aria-label={isPt ? 'Fechar captura' : 'Close capture'}
+                >
+                  <X className="w-4 h-4" />
+                  <span>{isPt ? 'Fechar' : 'Close'}</span>
+                </button>
+              </div>
+              <div className="overflow-y-auto p-3 sm:p-6 bg-[#0B0D10]">
+                <img
+                  src={expandedCapture.src}
+                  alt={expandedCapture.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* =========================================================================
@@ -801,28 +963,55 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {(isPt
-              ? [
-                  'Ambiente da Escola · Matosinhos',
-                  'Aulas de Surf & Acompanhamento',
-                  'Comunidade & Praia',
-                ]
-              : [
-                  'School Atmosphere · Matosinhos',
-                  'Surf Lessons & Coaching',
-                  'Community & Coastal Moments',
-                ]
-            ).map((caption) => (
-              <div
-                key={caption}
-                className="aspect-[4/3] rounded-2xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-6 text-center gap-2.5"
-              >
-                <ImageIcon className="w-5 h-5 text-neutral-400" />
-                <span className="text-xs font-mono uppercase tracking-[0.16em] text-neutral-500">
-                  {caption}
-                </span>
-                <span className="text-xs text-neutral-400 font-light">
-                  {isPt ? 'Espaço para fotografia real da escola' : 'Authentic school photo slot'}
+            {[
+              {
+                caption: isPt ? 'Ambiente da Escola · Matosinhos' : 'School Atmosphere · Matosinhos',
+                src: kiberStoreboardPhoto,
+                alt: isPt
+                  ? 'Pranchas de surf organizadas no espaço da Kiber Surf School em Matosinhos'
+                  : 'Surfboards racked inside the Kiber Surf School space in Matosinhos',
+                objectClass: 'object-cover object-[center_78%]',
+              },
+              {
+                caption: isPt ? 'Aulas de Surf & Acompanhamento' : 'Surf Lessons & Coaching',
+                src: kiberGruposAdultosPhoto,
+                alt: isPt
+                  ? 'Instrutor e grupo de alunos adultos com pranchas da Kiber Surf School na praia'
+                  : 'Kiber Surf School instructor and group of adult students with surfboards on the beach',
+                objectClass: 'object-cover object-center',
+              },
+              {
+                caption: isPt ? 'Comunidade & Praia' : 'Community & Coastal Moments',
+                src: kiberEramusMuitoPhoto,
+                alt: isPt
+                  ? 'Grupo de alunas com camisolas da Kiber Surf School a surfar em Matosinhos'
+                  : 'Group of students in Kiber Surf School rash guards surfing together in Matosinhos',
+                objectClass: 'object-cover object-center',
+              },
+            ].map((item) => (
+              <div key={item.caption} className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedCapture({
+                      src: item.src,
+                      label: isPt ? 'Fotografia & Direção Visual' : 'Photography & Visual Direction',
+                      title: item.caption,
+                    })
+                  }
+                  className="group relative aspect-[4/3] w-full rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_8px_24px_rgba(15,17,21,0.06)] cursor-pointer text-left"
+                  aria-label={`${isPt ? 'Expandir' : 'Expand'} ${item.caption}`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full ${item.objectClass} transition-transform duration-300 group-hover:scale-[1.02]`}
+                  />
+                </button>
+                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500 px-1">
+                  {item.caption}
                 </span>
               </div>
             ))}
@@ -843,33 +1032,99 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-            {/* Desktop Slot */}
-            <div className="md:col-span-6 flex flex-col gap-2">
-              <div className="aspect-[16/10] rounded-2xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-6 text-center gap-2">
-                <Monitor className="w-5 h-5 text-neutral-400" />
-                <span className="text-xs font-mono uppercase tracking-[0.16em] text-neutral-500">
-                  {isPt ? 'Captura Desktop' : 'Desktop Capture'}
-                </span>
+            {/* Desktop Capture */}
+            <div className="md:col-span-6 flex flex-col gap-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedCapture({
+                    src: kiberDesktopCapture,
+                    label: isPt ? 'Design Responsivo · Desktop' : 'Responsive Design · Desktop',
+                    title: isPt ? 'Captura Desktop' : 'Desktop Capture',
+                  })
+                }
+                className="group relative rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_8px_24px_rgba(15,17,21,0.06)] cursor-pointer text-left"
+                aria-label={isPt ? 'Expandir captura desktop' : 'Expand desktop capture'}
+              >
+                <img
+                  src={kiberDesktopCapture}
+                  alt={
+                    isPt
+                      ? 'Captura da versão desktop do website Kiber Surf School'
+                      : 'Desktop screenshot of the Kiber Surf School website'
+                  }
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </button>
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500 px-1">
+                <Monitor className="w-3.5 h-3.5 text-neutral-400" />
+                <span>{isPt ? 'Captura Desktop' : 'Desktop Capture'}</span>
               </div>
             </div>
 
-            {/* Tablet Slot */}
-            <div className="md:col-span-4 flex flex-col gap-2">
-              <div className="aspect-[4/5] rounded-2xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-6 text-center gap-2">
-                <Tablet className="w-5 h-5 text-neutral-400" />
-                <span className="text-xs font-mono uppercase tracking-[0.16em] text-neutral-500">
-                  {isPt ? 'Captura Tablet' : 'Tablet Capture'}
-                </span>
+            {/* Tablet Capture */}
+            <div className="md:col-span-4 flex flex-col gap-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedCapture({
+                    src: kiberTabletCapture,
+                    label: isPt ? 'Design Responsivo · Tablet' : 'Responsive Design · Tablet',
+                    title: isPt ? 'Captura Tablet' : 'Tablet Capture',
+                  })
+                }
+                className="group relative rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_8px_24px_rgba(15,17,21,0.06)] cursor-pointer text-left"
+                aria-label={isPt ? 'Expandir captura tablet' : 'Expand tablet capture'}
+              >
+                <img
+                  src={kiberTabletCapture}
+                  alt={
+                    isPt
+                      ? 'Captura da versão tablet do website Kiber Surf School'
+                      : 'Tablet screenshot of the Kiber Surf School website'
+                  }
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </button>
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500 px-1">
+                <Tablet className="w-3.5 h-3.5 text-neutral-400" />
+                <span>{isPt ? 'Captura Tablet' : 'Tablet Capture'}</span>
               </div>
             </div>
 
-            {/* Mobile Slot */}
-            <div className="md:col-span-2 flex flex-col gap-2">
-              <div className="aspect-[9/16] max-w-[200px] mx-auto md:max-w-none rounded-2xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-4 text-center gap-2">
-                <Smartphone className="w-4 h-4 text-neutral-400" />
-                <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-neutral-500">
-                  {isPt ? 'Captura Mobile' : 'Mobile Capture'}
-                </span>
+            {/* Mobile Capture */}
+            <div className="md:col-span-2 flex flex-col gap-2.5 items-center md:items-stretch">
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedCapture({
+                    src: kiberMobileCapture,
+                    label: isPt ? 'Design Responsivo · Mobile' : 'Responsive Design · Mobile',
+                    title: isPt ? 'Captura Mobile' : 'Mobile Capture',
+                  })
+                }
+                className="group relative max-w-[220px] md:max-w-none w-full rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_8px_24px_rgba(15,17,21,0.06)] cursor-pointer text-left"
+                aria-label={isPt ? 'Expandir captura mobile' : 'Expand mobile capture'}
+              >
+                <img
+                  src={kiberMobileCapture}
+                  alt={
+                    isPt
+                      ? 'Captura da versão mobile do website Kiber Surf School'
+                      : 'Mobile screenshot of the Kiber Surf School website'
+                  }
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </button>
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500 px-1">
+                <Smartphone className="w-3.5 h-3.5 text-neutral-400" />
+                <span>{isPt ? 'Captura Mobile' : 'Mobile Capture'}</span>
               </div>
             </div>
           </div>
@@ -910,31 +1165,70 @@ export const KiberSurfProject: React.FC<KiberSurfProjectProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Before (Muted, smaller visual weight) */}
             <div className="lg:col-span-5 flex flex-col gap-3">
-              <div className="aspect-[16/10] rounded-2xl border border-dashed border-neutral-300 bg-[#F4F4F6] flex flex-col items-center justify-center p-6 text-center gap-2">
-                <ImageIcon className="w-5 h-5 text-neutral-400" />
-                <span className="text-xs font-mono uppercase tracking-[0.16em] text-neutral-500">
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedCapture({
+                    src: kiberDesktopAnterior,
+                    label: isPt ? 'Antes · Website Anterior' : 'Before · Previous Website',
+                    title: isPt ? 'Estrutura e apresentação visual anteriores' : 'Previous structure and visual presentation',
+                  })
+                }
+                className="group relative w-full rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_8px_24px_rgba(15,17,21,0.05)] cursor-pointer text-left"
+                aria-label={isPt ? 'Expandir captura anterior' : 'Expand previous website capture'}
+              >
+                <img
+                  src={kiberDesktopAnterior}
+                  alt={
+                    isPt
+                      ? 'Captura desktop do website anterior da Kiber Surf School'
+                      : 'Desktop screenshot of the previous Kiber Surf School website'
+                  }
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </button>
+              <div className="flex items-center justify-between gap-2 px-1">
+                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-500">
                   {isPt ? 'Antes · Website Anterior' : 'Before · Previous Website'}
                 </span>
-                <span className="text-xs text-neutral-400 font-light">
-                  {isPt ? 'Espaço para captura anterior' : 'Screenshot slot to be added'}
+                <span className="text-xs text-neutral-500 font-light">
+                  {isPt ? 'Estrutura anterior' : 'Previous layout'}
                 </span>
               </div>
-              <span className="text-xs font-mono text-neutral-500 px-1">
-                {isPt ? 'Estrutura e apresentação visual anteriores' : 'Previous structure and visual presentation'}
-              </span>
             </div>
 
             {/* After (Greater visual prominence) */}
             <div className="lg:col-span-7 flex flex-col gap-4">
-              <div className="aspect-[16/10] rounded-2xl sm:rounded-3xl border border-dashed border-neutral-400 bg-white flex flex-col items-center justify-center p-8 text-center gap-3 shadow-xs">
-                <Monitor className="w-6 h-6 text-neutral-500" />
-                <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#0F1115] font-semibold">
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedCapture({
+                    src: kiberDesktopCapture,
+                    label: isPt ? 'Depois · Nova Experiência kibersurf.com' : 'After · New kibersurf.com Experience',
+                    title: isPt ? 'Nova Experiência kibersurf.com' : 'New kibersurf.com Experience',
+                  })
+                }
+                className="group relative w-full rounded-2xl sm:rounded-3xl border border-neutral-200/90 bg-white overflow-hidden shadow-[0_14px_40px_rgba(15,17,21,0.08)] cursor-pointer text-left"
+                aria-label={isPt ? 'Expandir nova experiência' : 'Expand new website capture'}
+              >
+                <img
+                  src={kiberDesktopCapture}
+                  alt={
+                    isPt
+                      ? 'Captura desktop da nova experiência redesenhada da Kiber Surf School'
+                      : 'Desktop screenshot of the redesigned Kiber Surf School website'
+                  }
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </button>
+
+              <div className="flex items-center justify-between gap-2 px-1">
+                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0F1115] font-semibold">
                   {isPt ? 'Depois · Nova Experiência kibersurf.com' : 'After · New kibersurf.com Experience'}
-                </span>
-                <span className="text-xs text-neutral-500 font-light max-w-sm">
-                  {isPt
-                    ? 'Espaço em destaque para a captura final do website redesenhado.'
-                    : 'Prominent final desktop capture slot showcasing the redesigned live website.'}
                 </span>
               </div>
 

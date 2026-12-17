@@ -338,7 +338,7 @@ export const NiponSpaProject: React.FC<NiponSpaProjectProps> = ({
                 }}
                 onClick={toggleStartingVideoPlay}
                 aria-label="Nipon Spa Website — videonipon.mp4"
-                className="w-full h-auto object-contain cursor-pointer"
+                className="w-full h-auto block cursor-pointer"
               />
               <button
                 type="button"
@@ -856,7 +856,7 @@ export const NiponSpaProject: React.FC<NiponSpaProjectProps> = ({
               onPause={() => setIsMotionPlaying(false)}
               onClick={toggleMotionVideoPlay}
               aria-label="Nipon Spa Motion Design — motiondesignvideo.mp4"
-              className="w-full h-auto object-contain cursor-pointer"
+              className="w-full h-auto block cursor-pointer"
             />
             <button
               type="button"

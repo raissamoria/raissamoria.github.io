@@ -522,9 +522,12 @@ html[data-theme] .bg-\[\#141416\] {
 html[data-theme] .bg-neutral-800,
 html[data-theme] .bg-neutral-100,
 html[data-theme] .bg-\[\#F0F2F6\],
-html[data-theme] .bg-\[\#F7F8FA\],
-html[data-theme] .bg-\[\#F8F9FA\],
+html[data-theme] .bg-\[\#F4F4F6\],
+html[data-theme] .bg-\[\#F4F5F7\],
 html[data-theme] .bg-\[\#F4F6F8\],
+html[data-theme] .bg-\[\#F7F8FA\],
+html[data-theme] .bg-\[\#F8F8FA\],
+html[data-theme] .bg-\[\#F8F9FA\],
 html[data-theme] .bg-\[\#F8F9FB\] {
   background-color: var(--bg-secondary) !important;
 }
@@ -577,8 +580,10 @@ html[data-theme] .border-neutral-950,
 html[data-theme] .border-neutral-900,
 html[data-theme] .border-neutral-800,
 html[data-theme] .border-neutral-700,
+html[data-theme] .border-neutral-400,
 html[data-theme] .border-neutral-300,
 html[data-theme] .border-neutral-200,
+html[data-theme] .border-neutral-200\/70,
 html[data-theme] .border-neutral-200\/80,
 html[data-theme] .border-neutral-200\/90,
 html[data-theme] .border-white\/10,
@@ -666,6 +671,12 @@ html[data-theme] .kiber-btn-orange:hover,
 
 html[data-theme] .kiber-tab-active,
 .kiber-tab-active {
+  background-color: var(--accent-color) !important;
+  color: var(--bg-primary) !important;
+}
+
+html[data-theme] .kiber-ds-canvas .kiber-tab-active,
+.kiber-ds-canvas .kiber-tab-active {
   background-color: #0f1115 !important;
   color: #ffffff !important;
 }
