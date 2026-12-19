@@ -112,6 +112,23 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     videoPlaybackRate: 2.0,
     metrics: "Modular Grids • Vector Geometry • Branding",
     tags: ["Branding", "Grid Geometry", "Print & Digital", "Type Design"]
+  },
+  {
+    id: 8,
+    number: "06",
+    title: "SEEDS Iceland",
+    subtitle: "Website Redesign",
+    description: "A website redesign concept for SEEDS Iceland focused on improving access to information and volunteering opportunities through research, structured content and a modular Figma design system.",
+    descriptionPt: "Conceito de redesign do website da SEEDS Iceland focado em melhorar o acesso à informação e a oportunidades de voluntariado através de pesquisa, estrutura de conteúdo e design system em Figma.",
+    category: "UX/UI & Research",
+    roles: ["UX/UI DESIGN", "USER RESEARCH", "DESIGN SYSTEM"],
+    year: "2025",
+    link: "https://www.behance.net/gallery/237908011/SEEDS-WEBSITE-REDESIGN",
+    liveUrl: "https://www.behance.net/gallery/237908011/SEEDS-WEBSITE-REDESIGN",
+    slug: "seeds-iceland",
+    hasCaseStudy: true,
+    metrics: "Figma • User Research • Design System",
+    tags: ["UX/UI Design", "User Research", "Design System", "Figma"]
   }
 ];
 
@@ -301,6 +318,15 @@ export const GalleryTunnel: React.FC<GalleryTunnelProps> = ({
       rotationY: isMobile ? 0 : 16,
       rotationZ: isMobile ? 0 : -1,
       accent: 'amber',
+    },
+    {
+      project: PORTFOLIO_PROJECTS[5],
+      z: -2540,
+      x: sideOffset,
+      y: 20,
+      rotationY: isMobile ? 0 : -16,
+      rotationZ: isMobile ? 0 : 1,
+      accent: 'emerald',
     }
   ];
 

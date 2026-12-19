@@ -82,7 +82,7 @@ export const TwoPointsProject: React.FC<TwoPointsProjectProps> = ({
       onNextProject={onNextProject}
       onPrevProject={onPrevProject}
       prevProjectName={isPt ? 'Kiber Surf School' : 'Kiber Surf School'}
-      nextProjectName="Nipon Spa"
+      nextProjectName="SEEDS Iceland"
     >
       {/* =========================================================================
           01 — HERO SPECIMEN & "TRY THE TYPEFACE" HIGHLIGHT CTA

@@ -14,6 +14,7 @@ import { SueAppProject } from "./components/SueAppProject";
 import { MakingSupportVisibleProject } from "./components/MakingSupportVisibleProject";
 import { KiberSurfProject } from "./components/KiberSurfProject";
 import { TwoPointsProject } from "./components/TwoPointsProject";
+import { SeedsIcelandProject } from "./components/SeedsIcelandProject";
 import Marquee from "./components/Marquee";
 import CustomCursor from "./components/CustomCursor";
 import { OpticalGlassButton, OpticalGlassPill } from "./components/OpticalGlass";
@@ -59,6 +60,13 @@ export default function App() {
         hash === '#two-points'
       ) {
         setCurrentProject('two-points');
+      } else if (
+        hash === '#projects/seeds-iceland' ||
+        hash === '#seeds-iceland' ||
+        hash === '#projects/seeds' ||
+        hash === '#seeds'
+      ) {
+        setCurrentProject('seeds-iceland');
       } else if (!hash.startsWith('#projects/')) {
         setCurrentProject(null);
       }
@@ -183,8 +191,24 @@ export default function App() {
           language={language}
           onToggleLanguage={setLanguage}
           onBack={handleBackToPortfolio}
-          onNextProject={() => handleOpenProject('nipon-spa')}
+          onNextProject={() => handleOpenProject('seeds-iceland')}
           onPrevProject={() => handleOpenProject('kiber-surf-school')}
+        />
+      </div>
+    );
+  }
+
+  if (currentProject === 'seeds-iceland') {
+    return (
+      <div className="min-h-screen bg-[#FBFBFC] text-[#111118] selection:bg-neutral-900 selection:text-white font-sans antialiased">
+        <CustomCursor />
+        <ThemeSwitcher language={language} />
+        <SeedsIcelandProject
+          language={language}
+          onToggleLanguage={setLanguage}
+          onBack={handleBackToPortfolio}
+          onNextProject={() => handleOpenProject('nipon-spa')}
+          onPrevProject={() => handleOpenProject('two-points')}
         />
       </div>
     );
